@@ -201,11 +201,11 @@ function layout(title: string, active: string, body: string) {
       <div class="herorow">
         <section class="hero">
           <div class="chiprow">
-            <span class="meta-chip">Azure / Microsoft 365 / Entra proof</span>
+            <span class="meta-chip">Azure / Microsoft 365 / Entra</span>
             <span class="meta-chip">Synthetic Microsoft Graph review packets</span>
           </div>
           <h1>Entra access reviews, privileged decisions, and remediation posture that stay governable.</h1>
-          <p>This operator surface turns raw Microsoft Graph access-review exports into a buyer-readable control plane for Entra governance teams: overdue closeouts, self-reviews, auto-approvals, stale application gaps, and the remediation packet needed before the next audit window closes.</p>
+          <p>This operator surface turns raw Microsoft Graph access-review exports into a readable control plane for Entra governance teams: overdue closeouts, self-reviews, auto-approvals, stale application gaps, and the remediation packet needed before the next audit window closes.</p>
           <div class="navrow">
             ${nav.map((link) => `<a class="navchip${active === link.href ? " active" : ""}" href="${link.href}">${link.label}</a>`).join("")}
           </div>
@@ -269,7 +269,7 @@ export function renderOverview() {
         <div class="sh"><h2>Why operators care</h2><div class="note">review posture · audit packet · privileged roles</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">privileged access</div><div class="src-tit">Catch unsafe closeout patterns</div><p>${metrics.recommendation}</p></div>
-          <div class="src"><div class="src-name">review evidence</div><div class="src-tit">Turn exports into operator proof</div><p>Every review lane stays tied to close date, owner, privileged exposure, and the next concrete remediation move.</p></div>
+          <div class="src"><div class="src-name">review evidence</div><div class="src-tit">Turn exports into operator evidence</div><p>Every review lane stays tied to close date, owner, privileged exposure, and the next concrete remediation move.</p></div>
         </div>
       </section>`
   );
@@ -401,7 +401,7 @@ export function renderDocs() {
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/review-lane</code>, <code>/access-risks</code>, <code>/remediation-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
           <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p>Static JSON snapshots of the synthetic sample data: <a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a>, <a href="/api/review-lane.json"><code>/api/review-lane.json</code></a>, <a href="/api/access-risks.json"><code>/api/access-risks.json</code></a>, <a href="/api/remediation-posture.json"><code>/api/remediation-posture.json</code></a>, <a href="/api/verification.json"><code>/api/verification.json</code></a>, <a href="/api/sample.json"><code>/api/sample.json</code></a>.</p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline Graph export analysis</div><p>The package is not on npm. Run it from the source: <code>git clone https://github.com/mizcausevic-dev/entra-access-review-control-plane.git</code>, then <code>cd entra-access-review-control-plane</code>, <code>npm ci</code>, <code>npm run build</code> and <code>node dist/cli.js fixtures/reviews.json --format summary</code>. It renders the same underlying analyzer posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline Graph export analysis</div><p>The package is not on npm. Run it from the source: <code>git clone https://github.com/mizcausevic-dev/entra-access-review-control-plane.git</code>, then <code>cd entra-access-review-control-plane</code>, <code>npm ci</code>, <code>npm run build</code> and <code>node dist/cli.js fixtures/reviews.json --format summary</code>. It runs the same analyzer on a smaller sample export, so its counts differ from the dashboard.</p></div>
         </div>
       </section>`
   );
