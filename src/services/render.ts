@@ -190,7 +190,7 @@ function layout(title: string, active: string, body: string) {
   </head>
   <body>
     <div class="grid-bg"></div>
-    <div class="wrap">
+    <main class="wrap">
       <div class="topbar">
         <div class="left">Kinetic Gain · Cloud Identity Control Plane</div>
         <div class="right">
@@ -231,7 +231,7 @@ function layout(title: string, active: string, body: string) {
         <div>entra-access-review-control-plane · synthetic sample data only · <a href="https://kineticgain.com">kineticgain.com</a></div>
         <div>routes: / · /review-lane · /access-risks · /remediation-posture · /verification · /docs</div>
       </footer>
-    </div>
+    </main>
     <script src="/kg-shell.js?v=2" defer></script>
   </body>
 </html>`;
