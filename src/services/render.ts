@@ -227,12 +227,12 @@ function layout(title: string, active: string, body: string) {
       </div>
       ${body}
       <footer class="footer">
-        <div class="kg-attest" data-kg-attest data-state=""><span class="dot"></span><span class="kg-attest-label">attestation: checking</span></div>
+        <div class="kg-attest" data-kg-attest data-state=""><span class="dot"></span><span class="kg-attest-label">deploy record: checking</span></div>
         <div>entra-access-review-control-plane · synthetic sample data only · <a href="https://kineticgain.com">kineticgain.com</a></div>
         <div>routes: / · /review-lane · /access-risks · /remediation-posture · /verification · /docs</div>
       </footer>
     </div>
-    <script src="/kg-shell.js" defer></script>
+    <script src="/kg-shell.js?v=2" defer></script>
   </body>
 </html>`;
 }
@@ -400,8 +400,8 @@ export function renderDocs() {
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/review-lane</code>, <code>/access-risks</code>, <code>/remediation-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/review-lane</code>, <code>/api/access-risks</code>, <code>/api/remediation-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline Graph export analysis</div><p><code>npx entra-access-review fixtures/reviews.json --format summary</code> renders the same underlying analyzer posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p>Static JSON snapshots of the synthetic sample data: <a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a>, <a href="/api/review-lane.json"><code>/api/review-lane.json</code></a>, <a href="/api/access-risks.json"><code>/api/access-risks.json</code></a>, <a href="/api/remediation-posture.json"><code>/api/remediation-posture.json</code></a>, <a href="/api/verification.json"><code>/api/verification.json</code></a>, <a href="/api/sample.json"><code>/api/sample.json</code></a>.</p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline Graph export analysis</div><p>The package is not on npm. Run it from the source: <code>git clone https://github.com/mizcausevic-dev/entra-access-review-control-plane.git</code>, then <code>cd entra-access-review-control-plane</code>, <code>npm ci</code>, <code>npm run build</code> and <code>node dist/cli.js fixtures/reviews.json --format summary</code>. It renders the same underlying analyzer posture the dashboard exposes.</p></div>
         </div>
       </section>`
   );

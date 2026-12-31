@@ -1,12 +1,10 @@
 /* ===========================================================================
-   kg-shell.js - fill the footer attestation chip from the apex endpoint.
+   kg-shell.js - fill the footer deploy-record chip from the apex endpoint.
 
-   Progressive enhancement: the footer in kg-shell.html works without JS (it
-   reads "attestation: checking"). This upgrades the chip to ok / stale / fail
-   based on the freshness of the apex deploy attestation, mirroring the apex
-   verifier's three-state window (<=30d ok, <=60d stale, older still never reds
-   on freshness alone). Needs the apex /.well-known/kg-verify.json to allow
-   cross-origin reads; if it does not, the chip degrades to "unverified".
+   It reads the age of the signer-declared timestamp in the apex
+   /.well-known/kg-verify.json. It does not check the signature or any hash, so
+   the label never says "verified". Without JS, or if the apex does not allow
+   the cross-origin read, the chip stays neutral.
    =========================================================================== */
 (function () {
   var el = document.querySelector("[data-kg-attest]");
@@ -17,13 +15,11 @@
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function (j) {
       var asOf = (j.audit && j.audit.as_of) || j.as_of;
-      var ageDays = asOf ? (Date.now() - Date.parse(asOf)) / 86400000 : Infinity;
-      var state = ageDays <= 30 ? "ok" : (ageDays <= 60 ? "stale" : "stale");
-      el.setAttribute("data-state", state);
-      label.textContent = "attestation: " + (state === "ok" ? "verified" : "verified · stale");
+      var days = Math.floor((Date.now() - Date.parse(asOf)) / 86400000);
+      label.textContent = "deploy record: " +
+        (days >= 0 ? days + " days old" : "found, age unknown") + ", signature not checked here";
     })
     .catch(function () {
-      el.setAttribute("data-state", "");
-      label.textContent = "attestation: unverified";
+      label.textContent = "deploy record: unavailable";
     });
 })();
