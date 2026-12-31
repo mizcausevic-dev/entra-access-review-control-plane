@@ -86,11 +86,11 @@ export function remediationPosture() {
 
 export function verification() {
   return [
-    "Privileged role template ids are explicitly tracked so recruiter-visible Microsoft admin posture is concrete, not generic.",
+    "Privileged role template ids are explicitly tracked so Microsoft admin posture is concrete.",
     "The dashboard is backed by a real offline analyzer and CLI, not static text alone.",
     "Synthetic sample data only; no tenant identifiers, tokens, or live Graph exports are committed.",
-    "Review-lane, risk, and remediation views stay buyer-readable for Entra, Microsoft 365, and audit stakeholders.",
-    "This surface is shaped as an operator control plane for cloud identity governance, not a training or lab page."
+    "Review-lane, risk, and remediation views stay readable for Entra, Microsoft 365, and audit stakeholders.",
+    "This surface is an operator control plane for cloud identity governance."
   ];
 }
 
