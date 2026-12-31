@@ -20,17 +20,24 @@ function layout(title: string, active: string, body: string) {
   ];
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin="bert-dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${title}</title>
+    <title>${title} · Kinetic Gain</title>
+    <meta name="description" content="Operator control plane for Microsoft Entra access reviews, privileged-role decisions, stale approvals, and identity-governance remediation posture." />
+    <link rel="canonical" href="https://entra.kineticgain.com${active === "/" ? "/" : `${active}/`}" />
+    <meta name="theme-color" content="#0B0C10" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/kg-theme-tokens.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Entra Access Review","description":"Operator control plane for Microsoft Entra access reviews, privileged-role decisions, stale approvals, and identity-governance remediation posture.","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://entra.kineticgain.com/","publisher":{"@type":"Organization","name":"Kinetic Gain LLC","url":"https://kineticgain.com/"},"isPartOf":{"@type":"WebSite","name":"Kinetic Gain","url":"https://kineticgain.com/"}}</script>
     <style>
       :root{
-        --bg:#070a0f; --panel:#0b1220; --panel2:#0a1426;
-        --line:rgba(120,255,170,.18); --line2:rgba(120,255,170,.10);
-        --text:#e9f3ff; --muted:rgba(233,243,255,.72); --muted2:rgba(233,243,255,.55);
-        --bert:#37ff8b; --bert2:#19c7ff;
+        /* bert-dark operator skin; --bert (accent) swapped green->cyan; state colors preserved */
+        --bg:#0B0C10; --panel:#1F2833; --panel2:#161D26;
+        --line:rgba(102,252,241,.18); --line2:rgba(102,252,241,.10);
+        --text:#C5C6C7; --muted:rgba(197,198,199,.72); --muted2:rgba(197,198,199,.55);
+        --bert:#66FCF1; --bert2:#45A29E;
         --warn:#ffcc66; --bad:#ff5c7a; --good:#37ff8b; --plum:#b88cff;
         --shadow: 0 18px 60px rgba(0,0,0,.55);
         --radius: 18px;
@@ -42,17 +49,17 @@ function layout(title: string, active: string, body: string) {
       body{
         margin:0; font-family:var(--sans); color:var(--text);
         background:
-          radial-gradient(1200px 600px at 20% -10%, rgba(55,255,139,.18), transparent 60%),
+          radial-gradient(1200px 600px at 20% -10%, rgba(102,252,241,.18), transparent 60%),
           radial-gradient(900px 520px at 90% 0%, rgba(25,199,255,.16), transparent 55%),
-          radial-gradient(1000px 600px at 50% 110%, rgba(55,255,139,.10), transparent 60%),
-          linear-gradient(180deg, #05070c 0%, #070a0f 35%, #05070c 100%);
+          radial-gradient(1000px 600px at 50% 110%, rgba(102,252,241,.10), transparent 60%),
+          linear-gradient(180deg, #080A0E 0%, #0B0C10 35%, #080A0E 100%);
         overflow-x:hidden;
       }
       .grid-bg{
         position:fixed; inset:0; pointer-events:none; opacity:.12; z-index:-1;
         background-image:
-          linear-gradient(to right, rgba(55,255,139,.14) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(55,255,139,.10) 1px, transparent 1px);
+          linear-gradient(to right, rgba(102,252,241,.14) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(102,252,241,.10) 1px, transparent 1px);
         background-size: 46px 46px;
         mask-image: radial-gradient(900px 600px at 40% 10%, #000 60%, transparent 100%);
       }
@@ -69,7 +76,7 @@ function layout(title: string, active: string, body: string) {
       .herorow{display:grid; grid-template-columns: 1.5fr .9fr; gap:18px}
       @media (max-width:1000px){.herorow{grid-template-columns:1fr}}
       .hero{
-        background: linear-gradient(180deg, rgba(11,18,32,.95), rgba(8,14,26,.92));
+        background: linear-gradient(180deg, rgba(31,40,51,.95), rgba(22,29,38,.92));
         border:1px solid var(--line); border-radius:22px; padding:28px 28px 24px;
         box-shadow: var(--shadow); position:relative; overflow:hidden;
         border-top:2px solid var(--bert2);
@@ -81,19 +88,19 @@ function layout(title: string, active: string, body: string) {
       .meta-chip{
         font-family:var(--mono); font-size:11px; color:var(--muted);
         padding:7px 12px; border-radius:999px; border:1px solid var(--line);
-        background:rgba(6,10,18,.4);
+        background:rgba(16,21,28,.4);
       }
       .navrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
       .navchip{
         font-family:var(--mono); font-size:12px; color:var(--muted);
         padding:10px 14px; border-radius:999px; border:1px solid var(--line);
-        background:rgba(6,10,18,.4); text-decoration:none;
+        background:rgba(16,21,28,.4); text-decoration:none;
       }
       .navchip.active{color:#071017;background:linear-gradient(135deg,var(--bert),var(--bert2));font-weight:700}
       .side{display:flex; flex-direction:column; gap:14px}
       .bluf{
         border:1px solid var(--warn); border-left:4px solid var(--warn);
-        background: linear-gradient(180deg, rgba(255,204,102,.06), rgba(11,18,32,.92));
+        background: linear-gradient(180deg, rgba(255,204,102,.06), rgba(31,40,51,.92));
         border-radius:14px; padding:16px 18px;
       }
       .bluf .lbl, .corr .lbl{font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase}
@@ -101,7 +108,7 @@ function layout(title: string, active: string, body: string) {
       .bluf p, .corr p{color:var(--muted); font-size:13.5px; line-height:1.55; margin:6px 0 0}
       .corr{
         border:1px solid var(--bert); border-left:4px solid var(--bert);
-        background: linear-gradient(180deg, rgba(55,255,139,.06), rgba(11,18,32,.92));
+        background: linear-gradient(180deg, rgba(102,252,241,.06), rgba(31,40,51,.92));
         border-radius:14px; padding:16px 18px;
       }
       .section{margin-top:34px}
@@ -116,7 +123,7 @@ function layout(title: string, active: string, body: string) {
       @media (max-width:640px){.kpis{grid-template-columns: 1fr}}
       .kpi{
         border:1px solid var(--line); border-radius:14px; padding:14px 14px 12px;
-        background: linear-gradient(180deg, rgba(11,18,32,.85), rgba(8,14,26,.65));
+        background: linear-gradient(180deg, rgba(31,40,51,.85), rgba(22,29,38,.65));
         position:relative; overflow:hidden;
       }
       .kpi .v{font-family:var(--mono); font-size:26px; font-weight:600; letter-spacing:-.5px}
@@ -128,7 +135,7 @@ function layout(title: string, active: string, body: string) {
       @media (max-width:640px){.stack{grid-template-columns: 1fr}}
       .src{
         border:1px solid var(--line); border-radius:16px; padding:16px;
-        background: linear-gradient(180deg, rgba(11,18,32,.85), rgba(8,14,26,.65));
+        background: linear-gradient(180deg, rgba(31,40,51,.85), rgba(22,29,38,.65));
       }
       .src .src-name{font-family:var(--mono); font-size:11px; color:var(--bert); letter-spacing:.2em; text-transform:uppercase}
       .src .src-tit{margin:8px 0 6px; font-size:17px; font-weight:600}
@@ -140,28 +147,30 @@ function layout(title: string, active: string, body: string) {
       .ttbl th, .ttbl td{padding:13px 14px; text-align:left; font-size:13.5px; vertical-align:top}
       .ttbl thead th{
         font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
-        color:var(--muted2); border-bottom:1px solid var(--line); background:rgba(11,18,32,.5);
+        color:var(--muted2); border-bottom:1px solid var(--line); background:rgba(31,40,51,.5);
       }
-      .ttbl tbody tr:hover{background:rgba(55,255,139,.03)}
+      .ttbl tbody tr:hover{background:rgba(102,252,241,.03)}
       .ttbl td, .ttbl td *{color:var(--muted)}
       .ttbl b{color:var(--text)}
+      /* stack table cells on narrow screens: no sideways page scroll */
+      @media (max-width:1100px){.ttbl, .ttbl tbody, .ttbl tr, .ttbl td{display:block; width:100%} .ttbl thead{position:absolute; left:-10000px} .ttbl td{overflow-wrap:anywhere; padding:6px 14px} .ttbl tr{padding:8px 0; border-bottom:1px solid var(--line2)}}
       .st{font-family:var(--mono); font-size:10px; padding:4px 9px; border-radius:6px; letter-spacing:.1em; text-transform:uppercase; border:1px solid currentColor; display:inline-block}
       .st.red{color:var(--bad)} .st.yellow{color:var(--warn)} .st.green{color:var(--good)} .st.info{color:var(--bert2)}
       .board{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
       @media (max-width:1000px){.board{grid-template-columns: 1fr}}
       .pcard{
         border:1px solid var(--line); border-radius:16px; padding:18px 20px;
-        background: linear-gradient(180deg, rgba(11,18,32,.85), rgba(8,14,26,.65));
+        background: linear-gradient(180deg, rgba(31,40,51,.85), rgba(22,29,38,.65));
         display:flex; flex-direction:column;
       }
       .pcard .ptop{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px}
       .pcard .pnum{font-family:var(--mono); font-size:22px; font-weight:600; color:var(--bert)}
-      .pcard .ppri{font-family:var(--mono); font-size:10px; padding:5px 10px; border-radius:999px; border:1px solid var(--line); color:var(--bert); letter-spacing:.14em; background:rgba(55,255,139,.06)}
+      .pcard .ppri{font-family:var(--mono); font-size:10px; padding:5px 10px; border-radius:999px; border:1px solid var(--line); color:var(--bert); letter-spacing:.14em; background:rgba(102,252,241,.06)}
       .pcard h3{margin:6px 0 8px; font-size:19px; font-weight:600}
       .pcard .pdesc{font-size:13.5px; color:var(--muted); line-height:1.55; margin:0 0 14px}
       .pcard ul.check{list-style:none; padding:0; margin:0 0 14px}
       .pcard ul.check li{display:grid; grid-template-columns: 18px 1fr; gap:10px; padding:6px 0; font-size:13.5px; color:var(--muted); line-height:1.45}
-      .pcard ul.check li:before{content:""; width:14px; height:14px; border:1px solid var(--line); border-radius:3px; background:rgba(6,10,18,.4); margin-top:3px;}
+      .pcard ul.check li:before{content:""; width:14px; height:14px; border:1px solid var(--line); border-radius:3px; background:rgba(16,21,28,.4); margin-top:3px;}
       .footer{
         margin-top:30px; padding-top:14px; border-top:1px dashed var(--line2);
         display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
@@ -169,6 +178,14 @@ function layout(title: string, active: string, body: string) {
       }
       a{color:inherit}
       code{font-family:var(--mono); font-size:12px; color:var(--bert2); background:rgba(25,199,255,.08); padding:1px 6px; border-radius:5px; border:1px solid rgba(25,199,255,.18);}
+      .kg-attest{display:inline-flex;align-items:center;gap:7px}
+      /* fallbacks match the bert-dark skin this page actually sets, so a
+         404 on kg-theme-tokens.css degrades to the right palette, not the
+         retired warm-ink one. */
+      .kg-attest .dot{width:8px;height:8px;border-radius:50%;background:var(--kg-text-faint,#8C98A2)}
+      .kg-attest[data-state="ok"] .dot{background:var(--kg-ok,#45A29E)}
+      .kg-attest[data-state="stale"] .dot{background:var(--kg-warn,#E0A43A)}
+      .kg-attest[data-state="fail"] .dot{background:var(--kg-danger,#F2495C)}
     </style>
   </head>
   <body>
@@ -184,7 +201,6 @@ function layout(title: string, active: string, body: string) {
       <div class="herorow">
         <section class="hero">
           <div class="chiprow">
-            <span class="meta-chip">Wave 11 · Cloud Identity &amp; Device Control</span>
             <span class="meta-chip">Azure / Microsoft 365 / Entra proof</span>
             <span class="meta-chip">Synthetic Microsoft Graph review packets</span>
           </div>
@@ -196,25 +212,27 @@ function layout(title: string, active: string, body: string) {
         </section>
         <aside class="side">
           <div class="bluf">
-            <div class="lbl">Commercial Front Door</div>
+            <div class="lbl">Who it is for</div>
             <p><strong>Enterprise identity governance for Entra, Microsoft 365, and platform-security teams.</strong><br />Audit-safe review visibility, operator-friendly remediation, and privileged-role controls without tenant-secret exposure.</p>
           </div>
           <div class="corr">
             <div class="lbl">Proof Layer</div>
-            <p><strong>Offline analyzer + CLI + dashboard surface.</strong><br />This repo is not only a static page. It includes a reusable analyzer that reads Microsoft Graph review exports and turns them into review posture and findings.</p>
+            <p><strong>Offline analyzer + CLI + dashboard surface.</strong><br />The repository includes a reusable analyzer that reads Microsoft Graph review exports and turns them into review posture and findings.</p>
           </div>
           <div class="corr">
-            <div class="lbl">Why it matters</div>
-            <p>Recruiters looking for <strong>Azure / Microsoft 365 / Entra / Intune</strong> need to see operator systems for real admin work: access reviews, privileged roles, remediation packets, and control-plane visibility.</p>
+            <div class="lbl">Next step</div>
+            <p><a href="https://kineticgain.com/contact/">Contact Kinetic Gain</a> · <a href="https://github.com/mizcausevic-dev/entra-access-review-control-plane">Source on GitHub</a></p>
           </div>
         </aside>
       </div>
       ${body}
-      <div class="footer">
-        <div>entra-access-review-control-plane · synthetic sample data only</div>
+      <footer class="footer">
+        <div class="kg-attest" data-kg-attest data-state=""><span class="dot"></span><span class="kg-attest-label">deploy record: checking</span></div>
+        <div>entra-access-review-control-plane · synthetic sample data only · <a href="https://kineticgain.com">kineticgain.com</a></div>
         <div>routes: / · /review-lane · /access-risks · /remediation-posture · /verification · /docs</div>
-      </div>
+      </footer>
     </div>
+    <script src="/kg-shell.js?v=2" defer></script>
   </body>
 </html>`;
 }
@@ -252,7 +270,6 @@ export function renderOverview() {
         <div class="stack">
           <div class="src"><div class="src-name">privileged access</div><div class="src-tit">Catch unsafe closeout patterns</div><p>${metrics.recommendation}</p></div>
           <div class="src"><div class="src-name">review evidence</div><div class="src-tit">Turn exports into operator proof</div><p>Every review lane stays tied to close date, owner, privileged exposure, and the next concrete remediation move.</p></div>
-          <div class="src"><div class="src-name">recruiter signal</div><div class="src-tit">Show Microsoft admin depth</div><p>This is a real Entra / Microsoft 365 governance surface, not a generic cloud keyword page.</p></div>
         </div>
       </section>`
   );
@@ -383,8 +400,8 @@ export function renderDocs() {
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/review-lane</code>, <code>/access-risks</code>, <code>/remediation-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/review-lane</code>, <code>/api/access-risks</code>, <code>/api/remediation-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline Graph export analysis</div><p><code>npx entra-access-review fixtures/reviews.json --format summary</code> renders the same underlying analyzer posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p>Static JSON snapshots of the synthetic sample data: <a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a>, <a href="/api/review-lane.json"><code>/api/review-lane.json</code></a>, <a href="/api/access-risks.json"><code>/api/access-risks.json</code></a>, <a href="/api/remediation-posture.json"><code>/api/remediation-posture.json</code></a>, <a href="/api/verification.json"><code>/api/verification.json</code></a>, <a href="/api/sample.json"><code>/api/sample.json</code></a>.</p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline Graph export analysis</div><p>The package is not on npm. Run it from the source: <code>git clone https://github.com/mizcausevic-dev/entra-access-review-control-plane.git</code>, then <code>cd entra-access-review-control-plane</code>, <code>npm ci</code>, <code>npm run build</code> and <code>node dist/cli.js fixtures/reviews.json --format summary</code>. It renders the same underlying analyzer posture the dashboard exposes.</p></div>
         </div>
       </section>`
   );
